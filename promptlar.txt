@@ -1,0 +1,640 @@
+PROJE: AKILLI STOK VE DEMİRBAŞ TAKİP SİSTEMİ
+1. Projenin Amacı
+
+Flutter ve Dart teknolojileri kullanılarak Android ve iOS platformlarında çalışabilen, tamamen lokal veritabanı altyapısına sahip, modern, güvenli, kullanıcı dostu ve profesyonel bir Akıllı Stok ve Demirbaş Takip Mobil Uygulaması geliştir.
+
+Uygulamanın temel amacı işletmelerin, kurumların ve kuruluşların sahip olduğu stok ürünlerini, sarf malzemelerini, taşınır malları, demirbaşları ve zimmetli varlıkları dijital ortamda kolayca yönetebilmesini sağlamaktır.
+
+Uygulama internet bağlantısına ihtiyaç duymadan çalışmalıdır. Tüm veriler cihaz üzerinde SQLite veritabanında saklanmalıdır.
+
+2. Kullanılacak Teknolojiler
+Flutter (Stable Channel)
+Dart
+SQLite
+Sqflite (Lokal veritabanı)
+Flutter Riverpod veya Provider (State Management)
+GoRouter (Sayfa yönlendirme)
+SharedPreferences (Kullanıcı tercihleri)
+Flutter Secure Storage (Hassas yerel bilgiler gerektiğinde)
+Mobile Scanner veya QR Code Scanner (Barkod ve QR okuma)
+QR Flutter / Barcode Widget (Barkod ve QR üretimi)
+PDF (PDF rapor oluşturma)
+Excel (Excel dışa aktarma)
+FL Chart (Grafikler ve istatistikler)
+Image Picker (Ürün ve demirbaş fotoğrafları)
+Path Provider (Dosya yönetimi)
+Local Notifications (Yerel bildirimler)
+
+Tüm paketlerin birbiriyle uyumlu ve güncel kararlı sürümlerini kullan.
+
+3. Genel Uygulama Mimarisi
+
+Uygulamayı modüler, ölçeklenebilir ve temiz kod prensiplerine uygun geliştir.
+
+Önerilen mimari:
+
+Presentation: Ekranlar, widget'lar ve kullanıcı arayüzü.
+Application: İş mantığı ve state management.
+Domain: Modeller, entity ve iş kuralları.
+Data: Repository ve veritabanı işlemleri.
+Core: Yardımcı sınıflar, sabitler, tema ve ortak servisler.
+
+Veritabanı işlemlerini doğrudan ekranların içerisinde gerçekleştirme. Tüm CRUD işlemlerini Repository ve Database Helper katmanları üzerinden yönet.
+
+Veritabanında foreign key, index, transaction ve migration yapılarını kullan.
+
+4. Ana Menü ve Dashboard
+
+Uygulama açıldığında modern bir Dashboard ekranı göster.
+
+Dashboard üzerinde aşağıdaki istatistikler yer alsın:
+
+Toplam ürün çeşidi.
+Toplam stok miktarı.
+Toplam demirbaş sayısı.
+Aktif zimmet sayısı.
+Kritik stok seviyesindeki ürünler.
+Stokta bulunmayan ürünler.
+Son stok giriş işlemleri.
+Son stok çıkış işlemleri.
+Son zimmet hareketleri.
+Demirbaşların toplam alış maliyeti.
+Aylık stok giriş ve çıkış grafiği.
+Kategori bazlı stok dağılım grafiği.
+En çok tüketilen ürünler.
+Yaklaşan garanti bitiş tarihleri.
+Bakım zamanı yaklaşan demirbaşlar.
+
+Dashboard üzerinde hızlı işlem butonları bulunsun:
+
+Yeni Ürün Ekle
+Stok Girişi
+Stok Çıkışı
+Yeni Demirbaş
+Zimmet Oluştur
+Barkod / QR Tara
+Raporlar
+
+Dashboard verileri gerçek SQLite verilerinden dinamik olarak hesaplanmalıdır.
+
+5. Ürün ve Stok Yönetimi
+
+Ürün yönetimi modülü oluştur.
+
+Her ürün için aşağıdaki bilgiler tutulmalıdır:
+
+Ürün ID
+Ürün adı
+Ürün kodu
+Barkod numarası
+QR kod
+Kategori
+Alt kategori
+Marka
+Model
+Açıklama
+Birim (Adet, Kutu, Paket, Kg, Litre vb.)
+Minimum stok seviyesi
+Maksimum stok seviyesi
+Mevcut stok miktarı
+Birim alış fiyatı
+Birim satış fiyatı (isteğe bağlı)
+Tedarikçi
+Depo
+Raf konumu
+Ürün fotoğrafı
+Kayıt tarihi
+Son güncelleme tarihi
+Aktif / Pasif durumu
+
+Ürün yönetiminde şu işlemler bulunmalıdır:
+
+Ürün ekleme
+Ürün düzenleme
+Ürün silme (hareket geçmişi varsa güvenli silme veya pasife alma)
+Ürün detaylarını görüntüleme
+Ürün arama
+Kategoriye göre filtreleme
+Barkod ile ürün bulma
+QR kod ile ürün bulma
+Kritik stok filtreleme
+Excel'e aktarma
+PDF ürün listesi oluşturma
+6. Akıllı Stok Yönetimi
+
+Stok hareketlerini ayrı bir tabloda kayıt altına al.
+
+Stok hareket türleri:
+
+İlk stok girişi
+Satın alma girişi
+İade girişi
+Sarf çıkışı
+Satış çıkışı
+Fire / Hasar çıkışı
+Depolar arası transfer
+Sayım fazlası
+Sayım eksiği
+Düzeltme işlemi
+
+Her hareket için:
+
+Hareket ID
+Ürün ID
+Hareket türü
+Miktar
+Önceki stok
+Sonraki stok
+Birim fiyat
+Toplam tutar
+İşlem açıklaması
+İşlem tarihi
+İlgili kişi
+Kaynak depo
+Hedef depo
+
+bilgilerini sakla.
+
+Önemli iş kuralları:
+
+Stok çıkışı mevcut stok miktarından fazla olamaz.
+Her stok hareketi SQLite transaction içerisinde gerçekleştirilmelidir.
+Stok miktarı her işlemde otomatik güncellenmelidir.
+Stok hareketleri geçmişe dönük olarak izlenebilmelidir.
+Hareket kayıtları fiziksel olarak silinmemelidir.
+Hatalı işlemler ters kayıt oluşturarak düzeltilmelidir.
+Depolar arası transferde kaynak ve hedef depo miktarları tutarlı güncellenmelidir.
+7. Akıllı Stok Uyarı Sistemi
+
+Uygulama otomatik stok kontrolü yapmalıdır.
+
+Akıllı özellikler:
+
+Minimum stok seviyesinin altına düşen ürünleri tespit et.
+Stok miktarı sıfırlanan ürünleri belirle.
+Kritik stok seviyesindeki ürünleri Dashboard üzerinde göster.
+Son tüketim hızına göre tahmini stok bitiş tarihini hesapla.
+Ortalama günlük tüketim miktarını hesapla.
+Önerilen sipariş miktarını belirle.
+Uzun süredir hareket görmeyen ürünleri tespit et.
+
+Örnek:
+
+Bir ürünün mevcut stoğu 20 adet, son 30 günlük tüketimi 60 adet ise günlük ortalama tüketim 2 adet olarak hesaplanmalıdır.
+
+Tahmini stok bitiş süresi:
+
+Mevcut stok / Günlük ortalama tüketim.
+
+Bu hesaplamalar geçmiş stok hareketlerine dayanmalıdır. Yeterli geçmiş veri bulunmuyorsa kullanıcıya tahminin güvenilir olmadığı belirtilmelidir.
+
+8. Demirbaş Yönetimi
+
+Demirbaş yönetimi ayrı bir modül olarak oluşturulmalıdır.
+
+Her demirbaş için:
+
+Demirbaş ID
+Demirbaş adı
+Demirbaş kodu
+Seri numarası
+Barkod
+QR kod
+Kategori
+Marka
+Model
+Açıklama
+Demirbaş fotoğrafı
+Alış tarihi
+Alış fiyatı
+Tedarikçi
+Garanti başlangıç tarihi
+Garanti bitiş tarihi
+Bulunduğu depo / lokasyon
+Mevcut durum
+Sorumlu personel
+Amortisman süresi
+Ek açıklamalar
+
+Demirbaş durumları:
+
+Depoda
+Kullanımda
+Zimmetli
+Bakımda
+Arızalı
+Hurdaya ayrılmış
+Pasif
+
+Demirbaş işlemleri:
+
+Demirbaş ekleme
+Demirbaş düzenleme
+Demirbaş detaylarını görüntüleme
+Demirbaş devretme
+Lokasyon değiştirme
+Demirbaş geçmişini görüntüleme
+Demirbaş QR kodu oluşturma
+Garanti takibi
+Bakım takibi
+Demirbaş değer takibi
+9. Zimmet Yönetimi
+
+Personellere ürün veya demirbaş zimmetleme modülü oluştur.
+
+Personel bilgileri:
+
+Personel ID
+Adı
+Soyadı
+Sicil numarası
+Departman
+Unvan
+Telefon
+E-posta
+İşe giriş tarihi
+Aktif / Pasif durumu
+
+Zimmet işlemlerinde:
+
+Zimmet numarası
+Personel
+Ürün veya demirbaş
+Miktar
+Zimmet tarihi
+Teslim eden kişi
+Teslim alan kişi
+Açıklama
+Planlanan iade tarihi
+Gerçek iade tarihi
+Zimmet durumu
+
+Zimmet durumları:
+
+Aktif
+İade edildi
+Kısmi iade
+Kayıp
+Hasarlı
+
+Özellikler:
+
+Personele birden fazla ürün zimmetlenebilmeli.
+Zimmet teslim formu PDF olarak hazırlanabilmeli.
+Zimmet iade işlemi yapılabilmeli.
+Kısmi iade desteklenmeli.
+Personelin geçmiş zimmetleri görüntülenebilmeli.
+İade tarihi yaklaşan zimmetler uyarı olarak gösterilmeli.
+Demirbaş zimmetlendiğinde durumu otomatik olarak güncellenmeli.
+10. Depo ve Lokasyon Yönetimi
+
+Birden fazla depo tanımlanabilmelidir.
+
+Depo bilgileri:
+
+Depo ID
+Depo adı
+Depo kodu
+Açıklama
+Sorumlu personel
+Adres
+Aktif / Pasif durumu
+
+Her ürünün farklı depolarda farklı stok miktarları bulunabilmelidir.
+
+Depo işlemleri:
+
+Depo oluşturma
+Depo düzenleme
+Depo silme (bağlı kayıtlar kontrol edilerek)
+Depo bazında stok görüntüleme
+Depolar arası transfer
+Depo bazlı raporlama
+Raf ve lokasyon tanımlama
+11. Barkod ve QR Kod Sistemi
+
+Uygulamanın önemli özelliklerinden biri barkod ve QR kod entegrasyonu olmalıdır.
+
+Özellikler:
+
+Ürünlere otomatik QR kod üret.
+Demirbaşlara benzersiz QR kod üret.
+Kamera ile barkod okut.
+Kamera ile QR kod okut.
+Okutulan ürünün detay sayfasını aç.
+QR kod üzerinden stok hareketi başlat.
+QR kod üzerinden demirbaş detaylarına ulaş.
+Ürün etiketlerini PDF olarak oluştur.
+QR kod benzersiz olmalı ve veritabanındaki kayıtla eşleşmelidir.
+
+QR kod içerisine hassas personel veya işletme bilgileri yazma. Bunun yerine benzersiz kayıt kimliği kullan.
+
+12. Raporlama ve Analiz
+
+Gelişmiş raporlama modülü oluştur.
+
+Rapor türleri:
+
+Genel stok raporu
+Depo bazlı stok raporu
+Kritik stok raporu
+Stok giriş raporu
+Stok çıkış raporu
+Ürün hareket geçmişi
+Demirbaş envanter raporu
+Zimmet raporu
+Personel zimmet raporu
+Garanti takip raporu
+Bakım ve arıza raporu
+Stok değer raporu
+Tüketim analiz raporu
+Aylık hareket raporu
+
+Raporlar tarih aralığı, ürün, kategori, depo ve personel kriterlerine göre filtrelenebilmelidir.
+
+Raporlar:
+
+PDF olarak dışa aktarılabilmeli.
+Excel formatında dışa aktarılabilmeli.
+Yazdırılabilmeli.
+Uygulama içerisinde grafiklerle görüntülenebilmelidir.
+13. Akıllı Asistan ve Öneri Sistemi
+
+İnternet veya harici yapay zekâ servisi gerektirmeyen, SQLite verileri üzerinden çalışan yerel bir akıllı analiz modülü oluştur.
+
+Örnek analizler:
+
+En hızlı tükenen 10 ürünü belirle.
+Kritik stok seviyesine yaklaşan ürünleri listele.
+Fazla stok tutulan ürünleri tespit et.
+Uzun süredir kullanılmayan demirbaşları bul.
+Yaklaşan garanti bitişlerini bildir.
+Bakım zamanı gelen demirbaşları listele.
+Geçmiş tüketim verilerine göre sipariş önerileri oluştur.
+Stok maliyetindeki değişimleri analiz et.
+
+Asistan doğal dilde hazırlanmış hazır sorgu ve öneri kartlarıyla kullanıcıya yardımcı olmalıdır.
+
+Örnek:
+
+"Son 30 günde en fazla tüketilen ürün hangisi?"
+
+"Ciddi stok riski bulunan ürünler nelerdir?"
+
+"Bu ay hangi depodan ne kadar ürün çıkışı yapılmış?"
+
+"İade edilmemiş zimmetleri göster."
+
+Bu sorgular güvenli, önceden tanımlanmış SQL sorguları üzerinden çalışmalıdır. Kullanıcı girdisini doğrudan SQL komutu olarak çalıştırma.
+
+14. Bildirim Sistemi
+
+Yerel bildirim sistemi geliştir.
+
+Bildirim türleri:
+
+Kritik stok uyarısı
+Stok sıfırlandı uyarısı
+Garanti bitiş uyarısı
+Bakım tarihi uyarısı
+Zimmet iade tarihi uyarısı
+Sayım hatası uyarısı
+Bekleyen işlemler
+
+Kullanıcı bildirim tercihlerini ayarlardan yönetebilmelidir.
+
+15. Envanter Sayım Modülü
+
+Fiziksel stok sayımı için özel bir modül oluştur.
+
+Özellikler:
+
+Yeni sayım başlat.
+Depo seç.
+Sayıma dahil edilecek ürünleri listele.
+QR veya barkod ile ürün bul.
+Fiziksel miktarı gir.
+Sistem stoğu ile sayılan miktarı karşılaştır.
+Sayım farklarını otomatik hesapla.
+Eksik ve fazla ürünleri raporla.
+Kullanıcı onayıyla stok düzeltme hareketi oluştur.
+Sayım geçmişini sakla.
+
+Sayım sonuçları onaylanmadan sistem stokları değiştirilmemelidir.
+
+16. Kullanıcı Arayüzü ve Tasarım
+
+Profesyonel, modern, sade ve kurumsal bir tasarım oluştur.
+
+Tasarım özellikleri:
+
+Material Design 3 kullan.
+Modern Dashboard tasarımı oluştur.
+Lacivert, mavi, beyaz ve açık gri tonlarını kullan.
+Dark Mode ve Light Mode desteği sağla.
+Responsive tasarım uygula.
+Mobil ekran boyutlarına uyumlu tasarla.
+Kart tabanlı arayüz kullan.
+Modern grafikler ve istatistik kartları kullan.
+Kolay erişilebilir alt navigasyon menüsü oluştur.
+Formlarda validasyon uygula.
+Silme işlemlerinde onay penceresi göster.
+Başarılı ve başarısız işlemler için kullanıcıya bildirim göster.
+Boş listeler için açıklayıcı Empty State tasarımları oluştur.
+Yüklenme ve hata durumlarını tasarla.
+
+Alt menü önerisi:
+
+Ana Sayfa
+Stok
+Demirbaş
+Zimmet
+Diğer
+
+Diğer menüsünde:
+
+Personeller
+Depolar
+Kategoriler
+Sayım
+Raporlar
+Bildirimler
+Ayarlar
+17. SQLite Veritabanı Tasarımı
+
+Sqflite kullanarak ilişkisel bir veritabanı tasarla.
+
+Aşağıdaki tabloları oluştur:
+
+products
+categories
+stock_movements
+warehouses
+warehouse_stock
+assets
+asset_movements
+employees
+assignments
+assignment_items
+suppliers
+maintenance_records
+inventory_counts
+inventory_count_items
+notifications
+app_settings
+audit_logs
+
+Veritabanında:
+
+Primary Key
+Foreign Key
+Unique Constraint
+Index
+NOT NULL
+CHECK Constraint
+
+kurallarını uygun alanlarda kullan.
+
+Veritabanı sürüm yönetimi ve migration sistemi oluştur.
+
+Tüm ilişkili işlemleri transaction ile gerçekleştir.
+
+Silme işlemlerinde geçmiş kayıtların kaybolmaması için soft delete yaklaşımını tercih et.
+
+Stok miktarını hem ürün hem depo bazında tutarlı şekilde yönet.
+
+18. Güvenlik ve Veri Koruma
+
+Uygulama internet bağlantısı olmadan çalışmalıdır.
+
+Kullanıcı giriş ekranı oluştur.
+Yerel kullanıcı hesapları desteklenmelidir.
+Şifreleri düz metin olarak saklama.
+Güvenli parola hash algoritması kullan.
+Rol bazlı yetkilendirme altyapısı hazırla.
+Kritik işlemleri audit_logs tablosuna kaydet.
+Veritabanı işlemlerinde veri tutarlılığını koru.
+Hatalı işlemlerde rollback uygula.
+Hassas verileri loglara yazma.
+19. Yedekleme ve Geri Yükleme
+
+Lokal veritabanı kullanıldığı için veri yedekleme özelliği mutlaka bulunmalıdır.
+
+Özellikler:
+
+Veritabanını yedekle.
+Yedek dosyasını cihazda seçilen konuma kaydet.
+Yedekten geri yükle.
+Yedekleme tarihi göster.
+Otomatik yedekleme hatırlatması oluştur.
+Geri yükleme öncesi mevcut veritabanının yedeğini al.
+Geri yükleme sırasında veritabanı tutarlılığını kontrol et.
+
+Dışa aktarılan dosyalarda veri güvenliğine dikkat et.
+
+20. Performans ve Kod Kalitesi
+Gereksiz veritabanı sorgularından kaçın.
+Büyük listelerde pagination kullan.
+Arama alanlarında debounce uygula.
+Veritabanı sorgularında index kullan.
+Ağır işlemleri uygun durumlarda isolate üzerinde çalıştır.
+Widget'ları küçük ve yeniden kullanılabilir parçalara ayır.
+Null safety kullan.
+Hata yönetimini merkezi olarak gerçekleştir.
+Repository pattern uygula.
+Kod tekrarından kaçın.
+Unit test ve widget test yaz.
+Veritabanı CRUD işlemlerini test et.
+Stok giriş, çıkış ve transfer senaryolarını test et.
+21. Proje Klasör Yapısı
+
+Aşağıdaki gibi düzenli bir proje yapısı oluştur:
+
+lib/ core/ constants/ database/ errors/ helpers/ services/ theme/ utils/
+
+data/ models/ repositories/ datasources/
+
+domain/ entities/ repositories/ usecases/
+
+application/ providers/ controllers/ services/
+
+presentation/ screens/ dashboard/ products/ stock/ assets/ assignments/ employees/ warehouses/ reports/ inventory/ settings/
+
+widgets/
+dialogs/
+forms/
+
+
+main.dart
+
+test/ unit/ widget/ integration/
+
+22. Geliştirme Aşamaları
+
+Projeyi tek seferde kontrolsüz şekilde üretme. Aşağıdaki aşamaları sırasıyla tamamla.
+
+Aşama 1: Flutter proje kurulumu, bağımlılıklar, tema ve temel mimari.
+
+Aşama 2: SQLite veritabanı, tablolar, ilişkiler ve migration sistemi.
+
+Aşama 3: Dashboard ve temel navigasyon.
+
+Aşama 4: Kategori, ürün ve stok yönetimi.
+
+Aşama 5: Depo yönetimi ve stok transferi.
+
+Aşama 6: Demirbaş yönetimi.
+
+Aşama 7: Personel ve zimmet yönetimi.
+
+Aşama 8: Barkod ve QR kod sistemi.
+
+Aşama 9: Envanter sayım sistemi.
+
+Aşama 10: Raporlama, PDF ve Excel dışa aktarma.
+
+Aşama 11: Akıllı analiz ve bildirim sistemi.
+
+Aşama 12: Yedekleme, geri yükleme ve güvenlik.
+
+Aşama 13: Testler, hata düzeltmeleri ve performans optimizasyonu.
+
+23. Yapay Zekâdan Beklenen Çalışma Şekli
+
+Projeyi geliştirirken aşağıdaki kurallara kesinlikle uy:
+
+Sadece tasarım veya örnek kod üretme. Gerçekten çalışan bir uygulama geliştir.
+Tüm ekranları SQLite veritabanına bağla.
+CRUD işlemlerinin tamamını çalışır şekilde oluştur.
+Hiçbir ekranda gereksiz statik veya sahte veri kullanma.
+Dashboard istatistikleri gerçek veritabanından hesaplanmalı.
+Her modül diğer modüllerle entegre çalışmalı.
+Veritabanı ilişkilerini doğru kur.
+Stok ve zimmet işlemlerinde veri tutarlılığını koru.
+Her geliştirme aşamasından sonra kodları kontrol et.
+Eksik dosya, fonksiyon veya import bırakma.
+Hata veren veya kullanılmayan paketleri projeye dahil etme.
+Kodları okunabilir ve sürdürülebilir şekilde yaz.
+Her ekranı tamamladıktan sonra test et.
+Uygulama internet olmadan çalışmalı.
+Projeyi Android cihazda çalıştırılabilir durumda teslim et.
+24. Nihai Hedef
+
+Sonuç olarak Flutter ve Sqflite ile geliştirilmiş;
+
+Tamamen offline çalışabilen,
+Lokal SQLite veritabanı kullanan,
+Ürün ve stok yönetimi yapabilen,
+Çoklu depo destekleyen,
+Demirbaş takibi yapabilen,
+Personel zimmet işlemlerini yönetebilen,
+QR ve barkod okuyabilen,
+Akıllı stok analizleri yapabilen,
+Envanter sayımı gerçekleştirebilen,
+PDF ve Excel raporları üretebilen,
+Verilerini yedekleyip geri yükleyebilen,
+Modern ve profesyonel arayüze sahip,
+
+eksiksiz, gerçek verilerle çalışan ve üretim ortamına hazırlanabilecek profesyonel bir mobil uygulama oluştur.
+
+Öncelikle mimariyi ve veritabanı şemasını tasarla. Ardından ilk aşamanın kodlarını dosya dosya üret. Her aşama tamamlandığında bir sonraki aşamaya geçmeden önce mevcut kodun çalışabilirliğini kontrol et.
