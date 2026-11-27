@@ -1,1 +1,1 @@
-# stok-ve-demirba-takip-sistemi
+# stok-ve-demirbaş-takip-sistemi
