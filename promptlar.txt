@@ -653,3 +653,4 @@ PROMPT 4:
 uygulamada ürün ve demirbaş arasında kullanım olarak ne fark var uygulama kullanılırken amacı anlaşılmıyor, ürün veya demirbaş eklerken türkçe karakter kullanımına izin vermiyor bunu düzeltelim, stok miktarı 0 olduğu zaman kritik stok sayısı 0 olmuyor
 
 PROMPT 5:
+PROMPT 6:
