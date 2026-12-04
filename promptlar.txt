@@ -653,4 +653,7 @@ PROMPT 4:
 uygulamada ürün ve demirbaş arasında kullanım olarak ne fark var uygulama kullanılırken amacı anlaşılmıyor, ürün veya demirbaş eklerken türkçe karakter kullanımına izin vermiyor bunu düzeltelim, stok miktarı 0 olduğu zaman kritik stok sayısı 0 olmuyor
 
 PROMPT 5:
-PROMPT 5:
+uygulamada ürün ve demirbaş arasında kullanım olarak ne fark var uygulama kullanılırken amacı anlaşılmıyor, ürün veya demirbaş eklerken türkçe karakter kullanımına izin vermiyor bunu düzeltelim, stok miktarı 0 olduğu zaman kritik stok sayısı 0 olmuyor. Bu sorunların hiçbiri düzelmemiş, tekrar düzeltip emulatörde çalıştırırmısın
+
+PROMPT 6:
+cep telefonumda bu uygulamayı kullanabilmek için gerekli realise apk dosyasını oluştur
