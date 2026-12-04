@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SQLite: copy emulator database to workspace",
+      "type": "shell",
+      "command": "\"%LOCALAPPDATA%\\Android\\sdk\\platform-tools\\adb.exe\" shell run-as com.gbilisim2026.stok_demirbas_takip test -f /data/user/0/com.gbilisim2026.stok_demirbas_takip/databases/stok_demirbas.db && \"%LOCALAPPDATA%\\Android\\sdk\\platform-tools\\adb.exe\" exec-out run-as com.gbilisim2026.stok_demirbas_takip cat /data/user/0/com.gbilisim2026.stok_demirbas_takip/databases/stok_demirbas.db > database\\emulator-stok.db",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

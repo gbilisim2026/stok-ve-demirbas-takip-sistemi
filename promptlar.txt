@@ -638,3 +638,16 @@ Modern ve profesyonel arayüze sahip,
 eksiksiz, gerçek verilerle çalışan ve üretim ortamına hazırlanabilecek profesyonel bir mobil uygulama oluştur.
 
 Öncelikle mimariyi ve veritabanı şemasını tasarla. Ardından ilk aşamanın kodlarını dosya dosya üret. Her aşama tamamlandığında bir sonraki aşamaya geçmeden önce mevcut kodun çalışabilirliğini kontrol et.
+
+
+PROMPT 2:
+
+Bu uygulamayı build et ve release apk oluştur ve emulatorde çalıştırıp göster.
+
+PROMPT 3:
+
+uygulama içerisinde stok takibi ve diğer özellikler yer alsın ve hepsi uygulamada çalışır halde olsun. Bir de vscode içerisinde sol tarafta explorer tarafında veritabanı da görünsün ve onu da görebilelim.Mobil uygulamada stok takibi yapılabilsin,cihazın yerel depolamasını kullansın ve veritabanını sqlife olarak telefon depolaması içerisine kaydetsin.Frontend,ui/ux dizaynı olarak da modern ve profesyonel olsun.Build edip release apk oluştur ve emulatörde çalıştır.
+
+PROMPT 4:
+
+uygulamada ürün ve demirbaş arasında kullanım olarak ne fark var uygulama kullanılırken amacı anlaşılmıyor, ürün veya demirbaş eklerken türkçe karakter kullanımına izin vermiyor bunu düzeltelim, stok miktarı 0 olduğu zaman kritik stok sayısı 0 olmuyor
